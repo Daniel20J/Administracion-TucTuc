@@ -1,0 +1,71 @@
+Actúa como un ingeniero en análisis de software, quiero que diseñes la bases de datos, módulos, el backend y el fronted para el Sistema de gestión de cuotas y seguimiento de reparaciones Tuc Tuc (El tuc tuc se dedica al trasporte publico).
+el objetivo del proyecto consiste en poder llevar el control de varios tuc tuc que se dedican al trasporte colectivo identificados por un numero 
+el sistema debe de poder llevar el seguimiento de cuotas entregadas por día. la cuota es definida por cada tuc tuc dependiendo del modelo y día de entregas por ejemplo 
+se puede establecer a un tuc tuc entregar cuota de lunes a viernes de 110 quetzales o de lunes a viernes de 100 quetzales y 50 quetzales el día sábado,
+se requiere poder llevar el control de reparaciones por ejemplo poder ingresar datos sobre el que día ingreso el vehículo al taller en base a esa ingreso que cree un card donde cada ingreso al taller llevara datos secundario por ejemplo que repuesto se cambiaron su nombre precio unitario de del repuesto, gasto total de repuesto, 
+mano de obra y otros gastos en que taller se llevo a reparación la fecha, asi llevamos un historial por cada vehículo, también quiero que el sistema lleve el control de gastos secundario por ejemplo hay veces que se tiene que pagar impuestos, multas, comprar cierto repuesto por ejemplo llantas a algún otro que sea fácil de remplazar.
+
+también se requiere llevar el control de las cuotas de esta manera: hay veces que un piloto se atrasa y no entrega cuota ese mismo día si que se necesita que esas cuotas se vallan acumulando así poder consultar cuantas cuotas están pendiente de entregar, para este mecanismo las cuotas se deben de registrar por ejemplo el día lunes se entrego cuota se marca que ese día se entrego si no se entrego se queda como pendiente de cuota se va cumulando para el siguiente día, para que se mas interactiva necesito que se visualice el entrega de cuota de forma en candelario por cada unidad de tuc tuc que marca los día que se entregaron cuota que dia no se entregaron cuota porque hay días que no se entregan cuota porque ya sea que el piloto no trabajo estuvo todo el día en el taller o otro motivo así que ese día que no se entrego cuota que marca el motivo.
+
+cada vehículo esta asociado a un piloto así se pueda llevar el registro de pilotos. también requiere que separar las reparaciones con mantenimiento ya que cuando se realiza un mantenimiento por lo general solo se le hacen cambios de aceite y engrases estos mantenimiento se realiza mensualmente así que el sistema debe de informar días antes el acercamiento de mantenimeinto0 del vehículo mas cercano a realizar mantenimiento, misma temática un card con datos secundario de gasto unitario gasto total, mano de obra, se requiere poder consultar a un tuc tuc especifico que día se le cambio un repuesto en especifico porque hay veces que constantemente se avería un determinado repuesto esto poder saber cada intervalo de tiempo se cambia y comparar precios cada cambio, se requiere saber que vehículos están trabajando que vehículos están varados porque no todos los vehículos trabajan por estar averiados sin permisos de circular o no tiene , se requiere poder llevar reportes por vehículos que compare a un determinado tiempo (semanal, mensual, trimestral, anual) cuant0s ingreso de cuotas, otro de gastos generados (multas, repuestos mano de obra mantenimiento) así poder tener una auditoria por cada vehículo cuanto gasto en repuesto cuantas veces ingresopiloto al taller, se requiere tener roles el admin el piloto y propietario, el piloto solo podrá ver que día le toca mantenimiento que pueda ingresar los datos cuando se realizo el mantenimiento o si es reparación pero solo podrá hacerlo a su unidad asociada ya que un piloto solo esta vinculada a un numero de tuc tuc. se requiere también que sea un PWA para poder tener sincronizado y usarse sin internet por ejemplo un piloto esta en el taller y no tiene internet pueda ingresar los datos de la reparación o mantenimiento,  que pueda generar notificaciones al piloto y propietario cada ves que se cumpla el día de mantenimiento de aceites.
+en el gastos secundario por ejemplo hay veces que se tiene que pagar impuestos,
+se requiere que cuando se registre un gasto secundario por ejemplo multa o compra de algún repuesto o impuesto siempre se ingresara con su fecha en que se realizo el gasto , se requiere poder llevar una sección de cotizaciones poder tener registro el precio de los repuesto de cada empresa que venda este repuesto poder consultar en donde es mas barato comprarlo, cuando un piloto deja de ser el piloto se tiene que desactivar y que ya no tenga acceso al sistema, también llevar el registro de pilotos cuanto quedo debiendo de cuota dejan el vehículo con insolvencias de entrega de cuota o daños ocasionados sobre el vehículo, otro modulo para poder llevar as rentas de permisos de linea (sin el vehículo) por que se puede rentar el permiso a otras personas saber que numero esta rentado cuanto es su renta a quien se le rento y cuanto tiempo. te comente que hay que pagar impuestos estos impuestos se dividen en 3 pago de permiso que son dos (son Benito y flores), pago de tarjeta de circulación, y pago a una asociación, se requiere poder ingresar y consulta estos impuestos por tuc tuc por año por tipo de impuesto poder tener estado de pagado pendiente de pagar
+
+
+
+
+1.  ¿Quién registra los pagos de cuota: solo el admin, o también el propietario?
+ambos
+2.  ¿Los pagos de cuota pueden quedar parciales (el piloto abona una parte)? El diseño lo soporta.
+si, por ejemplo hay veces que un piloto debe tres cuotas (Q110*3) y solo entrega 250 cada día el piloto debe de entregar cuota pero se atrasa y hasta los dos o tres días entrega las cuota que debe, se debe de poder determinar que día no entrega ya que por lo general el día domingo no entrega cuota y los sábados dependerá del propietario
+3.  ¿El pago a la asociación es anual o mensual? El campo periodo lo cubre en ambos casos.
+es anual
+4.  ¿Los pagos de permiso "Benito" y "Flores" son dos impuestos separados por unidad cada año? Se modelaron como dos tipos distintos.
+son dos impuestos por separado ambos anualmente.
+5.  ¿Un propietario puede aprobar los registros que hace un piloto, o solo el admin?
+si el propietario puede aprobar
+6.  ¿El piloto necesita ver también su propio calendario de cuotas y su saldo pendiente?
+si el piloto puede ver su saldo pendiente y su calendario
+7.  ¿Se requiere guardar fotos de facturas y comprobantes? Está contemplado en comprobante_url.
+si que permita guardar fotos de factura y comprobantes en el impuesto de san Benito flores, asociación y tarjeta de circulación
+8.  ¿La renta de permisos se cobra por semana, mes o año, y debe generar recordatorios de pago?
+la renta se cobra mensualmente, si que genere un recordatorio antes de cumplir el dia de pago y si se pasa unos 4 cuatro día y el pago no se ha registrado o pagado que genere otro 
+
+otro requerimiento: hay ocasiones que el tuc tuc se lleva a reparación lo común es que el propietario pague la deuda al taller o proveedor de repuestos pero el propietario da opción que le piloto pague el saldo al taller entonces se requiere que cuando el piloto registe que el tuc tuc ingreso a mantenimiento junto a los datos de fecha, costos, que permita subir la factura que el piloto pago, cuando el propietario revise la factura tenga opción de abonar a la deuda del piloto en caso de que tenga deuda por cuotas o algún otro un piloto siempre estará asociado a un numero de linea y un numero de linea a un tuc tuc , pero lo que manda es el numero de linea ya que el numero de linea puede asignarse a otro tuc tuc 
+
+
+1.  ¿El aviso previo de la renta debe salir 3 días antes del vencimiento? Es un valor configurable.
+un día antes
+2.  El mantenimiento (aceite y engrase) se programó por tuc tuc físico, no por línea. ¿Es correcto, o debe seguir a la línea aunque cambie el vehículo?
+el mantenimiento es por tuc tuc. 
+3.  La tarjeta de circulación pertenece al vehículo. Se maneja por línea y guarda el tuc tuc vigente: ¿debe renovarse cuando la línea pasa a otro vehículo?
+la tarjeta de circulación siempre es de un vehículo, lo que se renueva cada vez que se cambia tuc tuc a una linea es una tarjeta de operaciones en san Benito y flores asi que si cambia tuc tuc la tarjeta de operaciones cambia por los datos del nuevo tuc tuc asignado a la linea 
+4.  Se asumió que al reasignar una línea a otro tuc tuc el piloto sigue en esa línea. ¿Es así?
+correcto
+5.  Si el piloto paga una factura y no tiene deuda, el crédito queda como saldo a favor hasta reembolsarlo. ¿Es lo esperado?
+Si, ya que cada propietario registra las cuotas entregadas a si que no debe asumir como cuota, que quede como saldo a favor esta que el propietario decida que hacer con ese monto si reembolsarlo o regístralo como abono de cuota 
+
+6.  ¿Una línea rentada deja de generar cuotas mientras dure la renta? Se asumió que sí.
+si deja de generar cuota. solo genera cuotas  cuando tenga un piloto asignado, este activo el tuc tuc con su numero de linea asignado
+
+Se requiere permitir activar un tuc tuc o inactivar un tuc tuc,  un tuc tuc desactivado significa que no esta prestando el servicio publico así que no debe de realizarse mantenimiento mensualmente, al estar inactivo siempre conservar el numero de linea. será unas de la causa para estar inactivo por desperfectos gravez si el tuc tuc esta en condiciones de prestar el servicio pero no esta prestado el servicio en ese momento será por falta de piloto en ese casa si estará activo será un estado sin piloto entonces no genera cuotas y no es necesario realizar el mantenimiento mensualmente para eso servirá el conteo. se requiere llevar el conteo mensual de los días trabajados esto servirá para el mantenimiento por ejemplo puede ser que el mes de mayo trabajo 17 días después de un mantenimiento pero el tuc tuc deja de prestar servicio queda varado por un 20 días esos días no se contaran esta que el tuc tuc vulva a prestar el servicio continua el conteo hasta cumplir los 30 días a se genera el aviso de mantenimiento y cuando se registre el mantenimiento se reinicia el conteo aparte abra otro conteo general este no se reinicio por mantenimiento este conteo servirá a final de año cuanto tiempo presto el servicio asi estimular los ingresos anuales cuando se registre mantenimiento. que permita registrar kilometraje próximo a cambio de aceite este es necesario para los vehículos nuevos ya que esos tuc tuc se realiza mantenimiento por kilometraje pero dependerá del propietario realizarlo por kilometraje o mensualmente
+
+1.  ¿Los domingos cuentan como día trabajado si el tuc tuc estuvo en servicio aunque no se entregue cuota? Se asumió que sí: cuenta todo día en servicio.
+si cuenta
+2.  Si la cuota de un día se exonera porque el piloto no trabajó, pero el tuc tuc no estaba varado, ¿cuenta como día trabajado? Se asumió que sí; el motivo "todo el día en taller" sí lo descuenta. Cada motivo se puede configurar.
+cada motivo que se pueda configurar y elegir si se cuenta como dia trabajado
+
+3.  Al inactivar un tuc tuc, ¿la línea y el piloto siguen vinculados? Se asumió que sí hasta que el admin los cambie.
+si siguen vinculados
+4.  En modo kilometraje, ¿cada cuánto registra el piloto el kilometraje? Se propuso un recordatorio semanal y un aviso cuando falten 200 km.
+semanal que el aviso le caiga también al propietario
+5.  ¿La tarjeta de operaciones tiene un costo propio, o ya va incluida en los pagos de permiso de Benito y Flores? Se modeló como trámite aparte con costo opcional.
+ya viene incluido en el pago de servicios
+6.  ¿La tarjeta de operaciones se renueva solo al cambiar de tuc tuc, o también tiene vencimiento periódico? Se asumió lo primero, con vencimiento opcional.
+también tiene vencimiento a final de año
+
+
+
+
+
+

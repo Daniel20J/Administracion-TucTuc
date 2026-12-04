@@ -1,0 +1,31 @@
+.quota-calendar { min-width: 0; max-width: 100%; color: var(--color-text); }
+.quota-calendar__help { color: var(--color-text-secondary); margin: 0 0 12px; }
+.quota-calendar__table { table-layout: fixed; width: 100%; border-collapse: separate; border-spacing: 2px; }
+.quota-calendar__table caption { text-align: left; font-size: var(--font-size-section-title); font-weight: 600; color: var(--color-primary); padding: 0 0 16px; }
+.quota-calendar__table th { padding: 6px 0; font-size: 12px; font-weight: 500; text-align: center; }
+.quota-calendar__table abbr { text-decoration: none; }
+.quota-calendar__table td { padding: 0; vertical-align: top; }
+.quota-calendar__day { width: 100%; min-width: 0; min-height: 64px; padding: 6px 2px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.quota-calendar__day:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.quota-calendar__day[aria-pressed="true"] { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.quota-calendar__day:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 1px; position: relative; z-index: 1; }
+.quota-calendar__number { font-weight: 600; font-variant-numeric: tabular-nums; }
+.quota-calendar__status { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; line-height: 1.3; }
+.quota-calendar__status-text { display: none; }
+.quota-calendar__day--pending, .quota-calendar__key--pending { background: #fff0ef; color: #a12420; border-color: #e8b2af; }
+.quota-calendar__day--partial, .quota-calendar__key--partial { background: #fff5da; color: #785600; border-color: #dcc27c; }
+.quota-calendar__day--paid, .quota-calendar__key--paid { background: #edf7ed; color: #216526; border-color: #accfad; }
+.quota-calendar__day--exempt, .quota-calendar__key--exempt { background: #e5e7e5; color: #414a44; border-color: #bdc2bd; }
+.quota-calendar__day--none, .quota-calendar__key--none { background: var(--color-surface); color: var(--color-text-secondary); border-color: var(--color-border); }
+.quota-calendar__legend { display: flex; flex-wrap: wrap; gap: 10px 16px; list-style: none; margin: 16px 0 0; padding: 0; font-size: 12px; }
+.quota-calendar__legend li { display: inline-flex; gap: 6px; align-items: center; }
+.quota-calendar__key { display: inline-grid; place-items: center; width: 24px; height: 24px; border: 1px solid; border-radius: var(--radius-sm); font-weight: 600; }
+@media (min-width: 600px) {
+  .quota-calendar__table { border-spacing: 4px; }
+  .quota-calendar__day { min-height: 80px; padding: 10px 4px; }
+  .quota-calendar__status-text { display: inline; }
+}
+@media (forced-colors: active) {
+  .quota-calendar__day[aria-pressed="true"] { border: 3px solid Highlight; }
+  .quota-calendar__day:focus-visible { outline-color: Highlight; }
+}

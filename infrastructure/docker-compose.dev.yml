@@ -1,0 +1,6 @@
+# Uso: docker compose -p tuctuc-phase0 -f docker-compose.yml -f infrastructure/docker-compose.dev.yml up -d postgres
+# Publicación exclusiva en loopback, para ejecutar backend desde el host.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"

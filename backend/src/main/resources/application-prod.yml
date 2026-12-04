@@ -1,0 +1,7 @@
+server:
+  shutdown: graceful
+  # Only Nginx can reach the backend in the private Compose network; it overwrites forwarding headers.
+  forward-headers-strategy: framework
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 20s

@@ -1,0 +1,7 @@
+# Test-only host access for the controlled-clock Spring test-classpath launcher.
+# Combine with docker-compose.qa.yml and project tuctuc-phase1-qa, never personal data.
+services:
+  postgres:
+    networks: [application, edge]
+    ports:
+      - "127.0.0.1:5459:5432"

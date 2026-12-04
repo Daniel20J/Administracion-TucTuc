@@ -1,0 +1,7 @@
+# Reuse verified images with a separate Compose project, database and volumes.
+# docker compose -p tuctuc-phase1-qa --env-file .env.phase1-qa -f docker-compose.yml -f infrastructure/docker-compose.qa.yml up -d --no-build
+services:
+  backend:
+    image: tuctuc-phase0-backend
+  frontend:
+    image: tuctuc-phase0-frontend

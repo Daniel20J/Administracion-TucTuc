@@ -1,109 +1,15 @@
-# ==========================================
-# TUCTUC MANAGER - GITIGNORE
-# ==========================================
-
-# Documentos privados de referencia
-/docs/referencias/
-# Instrucciones y planificación de Codex
-/AGENTS.md
-/PLANS.md
-
-# Configuración y subagentes de Codex (opcional)
-/.codex/
-
-# Variables de entorno
 .env
 .env.*
 !.env.example
-!.env.template
-
-# Credenciales y certificados
-*.pem
-*.key
-*.p12
-*.pfx
-*.jks
-secrets/
-credentials.json
-application-local.properties
-application-local.yml
-application-local.yaml
-application-secrets.properties
-application-secrets.yml
-
-# Backend - Java / Spring Boot
-target/
-build/
-.gradle/
-*.class
-*.jar
-*.war
-*.ear
-!**/gradle/wrapper/gradle-wrapper.jar
-!**/.mvn/wrapper/maven-wrapper.jar
-
-# Frontend - React / TypeScript / Vite
-node_modules/
-dist/
-dist-ssr/
-.vite/
-*.tsbuildinfo
-.eslintcache
-*.local
-
-# Pruebas y cobertura
-coverage/
-.nyc_output/
-test-results/
-playwright-report/
-allure-results/
-
-# PostgreSQL - Datos y respaldos
-postgres-data/
-pgdata/
+**/node_modules/
+**/target/
+**/dist/
+**/*.tsbuildinfo
+**/playwright-report/
+**/test-results/
+.tools/
+output/
+uploads/
 backups/
-*.dump
-*.backup
-
-# Docker - Configuración local
-docker-compose.override.yml
-compose.override.yml
-
-# Logs y archivos temporales
 *.log
-logs/
-tmp/
-temp/
-*.tmp
-
-# Codex - Archivos locales
-.codex/auth.json
-.codex/sessions/
-.codex/log/
-.codex/logs/
-.codex/history.jsonl
-.codex/cache/
-.codex/tmp/
-
-# IntelliJ IDEA
-.idea/
-*.iml
-*.iws
-*.ipr
-
-# Visual Studio Code
-.vscode/*
-!.vscode/extensions.json
-
-# Eclipse
-.project
-.classpath
-.settings/
-
-# Sistema operativo
 .DS_Store
-Thumbs.db
-Desktop.ini
-
-# Archivos temporales de Office
-~$*

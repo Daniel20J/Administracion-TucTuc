@@ -1,0 +1,22 @@
+.git/
+.codex/
+.agents/
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/target/
+**/dist/
+**/test-results/
+**/playwright-report/
+**/*.tsbuildinfo
+**/*.log
+Backend Tuc-Tuc/
+Frontend Tuc-Tuc/
+Docs/
+docs/
+database/
+output/
+backups/
+uploads/
+.tools/

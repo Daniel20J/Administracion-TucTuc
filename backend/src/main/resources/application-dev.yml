@@ -1,0 +1,4 @@
+# Development uses the same PostgreSQL constraints and security as the default profile.
+logging:
+  level:
+    com.tuctuc: DEBUG

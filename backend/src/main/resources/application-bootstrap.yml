@@ -1,0 +1,4 @@
+# One-shot, explicitly invoked administrative setup. No public registration or startup seed.
+spring:
+  main:
+    web-application-type: none

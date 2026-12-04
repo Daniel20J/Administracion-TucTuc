@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: tuctuc-manager
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tuctuc_db}
+    username: ${DB_USERNAME:tuctuc}
+    password: ${DB_PASSWORD}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'America/Guatemala'
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: tuctuc
+        jdbc:
+          time_zone: America/Guatemala
+  flyway:
+    enabled: true
+    default-schema: tuctuc
+    schemas: tuctuc
+    clean-disabled: true
+    validate-on-migrate: true
+    baseline-on-migrate: false
+  jackson:
+    time-zone: America/Guatemala
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    problemdetails:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 26MB
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+tuctuc:
+  quotas:
+    scheduler-enabled: ${QUOTAS_SCHEDULER_ENABLED:true}
+    cron: ${QUOTAS_CRON:0 5 0 * * *}
+    recovery-batch-size: 366
+    recovery-delay-ms: 300000
+  security:
+    jwt-secret: ${AUTH_JWT_SECRET}
+    issuer: tuctuc-manager
+    access-ttl: PT10M
+    refresh-ttl: P7D
+    cookie-secure: ${AUTH_COOKIE_SECURE:true}
+    allowed-origins: ${AUTH_ALLOWED_ORIGINS:}
+  bootstrap:
+    username: ${BOOTSTRAP_ADMIN_USERNAME:}
+    email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  packages-to-scan: com.tuctuc
